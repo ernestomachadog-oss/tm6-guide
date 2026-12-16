@@ -80,7 +80,7 @@ button {
 .app-shell {
   position: relative;
   width: 100%;
-  max-width: 680px;
+  max-width: 1080px;
   height: 100dvh;
   margin: 0 auto;
   background: var(--bg);
@@ -89,7 +89,7 @@ button {
   flex-direction: column;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 1100px) {
   body {
     background: radial-gradient(circle at top, #13222e 0%, #070b0f 75%);
   }
@@ -1073,6 +1073,128 @@ button {
   padding: 2px 5px;
   border-radius: 5px;
   color: var(--emerald);
+}
+
+.step-action-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.step-action-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ==================== TABLET & LANDSCAPE ADAPTATION ==================== */
+@media (min-width: 760px) {
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 16px;
+    padding: 22px 24px;
+  }
+
+  .home-header {
+    padding: calc(18px + var(--safe-top)) 24px 16px;
+  }
+
+  .detail-scroll {
+    padding: 24px 28px 32px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .sticky-cta {
+    display: flex;
+    justify-content: center;
+  }
+  .sticky-cta .cta-btn {
+    max-width: 480px;
+  }
+
+  .cook-stage {
+    padding: 24px 32px;
+  }
+
+  .step-card {
+    max-width: 860px;
+    padding: 34px 36px;
+    gap: 24px;
+  }
+
+  /* TM6-style Landscape Split for Action Steps on Tablet/Desktop */
+  .step-card--action .step-action-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    text-align: left;
+  }
+
+  .step-card--action .step-illustration {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+  }
+  .step-card--action .step-illustration svg {
+    width: 144px;
+    height: 144px;
+  }
+
+  .step-card--action .step-action-body {
+    align-items: flex-start;
+    text-align: left;
+    flex: 1;
+  }
+
+  .step-amount-hero {
+    font-size: 3rem;
+  }
+
+  .step-main-text {
+    font-size: 1.85rem;
+  }
+
+  /* Bigger TM6 Dials on Tablet */
+  .tm-dials {
+    gap: 18px;
+    max-width: 720px;
+  }
+  .tm-dial {
+    padding: 20px 14px 16px;
+    border-radius: 24px;
+  }
+  .dial-ring-wrap {
+    width: 132px;
+    height: 132px;
+  }
+  .dial-value {
+    font-size: 1.65rem;
+  }
+  .dial-unit {
+    font-size: 0.78rem;
+  }
+
+  .cook-footer {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    border-top: none;
+    background: transparent;
+    padding: 10px 32px calc(18px + var(--safe-bottom));
+  }
+
+  .drawer-sheet {
+    max-width: 780px;
+  }
 }
 
 /* ==================== TOAST ==================== */

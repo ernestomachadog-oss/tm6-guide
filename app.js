@@ -681,14 +681,18 @@
       : "";
 
     els.cookStage.innerHTML = `
-      <div class="step-card">
+      <div class="step-card step-card--action">
         <span class="step-kicker">${escapeHtml(step.label || "Schritt")}</span>
-        <div class="step-illustration">${getStepIllustration(step.type)}</div>
-        ${amountText ? `<div class="step-amount-hero">${escapeHtml(amountText)}</div>` : ""}
-        <h2 class="step-main-text">${escapeHtml(mainText)}</h2>
-        ${step.scale ? `<span class="scale-pill">⚖️ Auf der TM6-Waage abwiegen${state.scale !== 1 ? ` (${formatNumberDE(state.scale)}× skaliert)` : ""}</span>` : ""}
-        ${checklistHtml}
-        ${step.note ? `<p class="step-note">${escapeHtml(step.note)}</p>` : ""}
+        <div class="step-action-grid">
+          <div class="step-illustration">${getStepIllustration(step.type)}</div>
+          <div class="step-action-body">
+            ${amountText ? `<div class="step-amount-hero">${escapeHtml(amountText)}</div>` : ""}
+            <h2 class="step-main-text">${escapeHtml(mainText)}</h2>
+            ${step.scale ? `<span class="scale-pill">⚖️ Auf der TM6-Waage abwiegen${state.scale !== 1 ? ` (${formatNumberDE(state.scale)}× skaliert)` : ""}</span>` : ""}
+            ${checklistHtml}
+            ${step.note ? `<p class="step-note">${escapeHtml(step.note)}</p>` : ""}
+          </div>
+        </div>
       </div>`;
 
     els.cookStage.querySelectorAll("input[data-check-key]").forEach(cb => {
