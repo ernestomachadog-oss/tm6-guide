@@ -274,19 +274,23 @@
     els.recipeList.innerHTML = filtered.map(r => {
       const n = r.nutrition || {};
       const stepCount = (r.steps || []).length;
+      const imgSrc = r.image || (!r.isCustom ? `./images/${r.id}.jpg` : "");
       return `
         <button class="recipe-card" data-recipe-id="${escapeHtml(r.id)}">
-          <div class="recipe-card-top">
-            <div class="badge-row">
-              <span class="badge ${r.device === "TM6" ? "tm6" : ""}">${escapeHtml(r.device || "TM6")}</span>
-              <span class="badge">${escapeHtml(r.category || "Rezept")}</span>
-              <span class="badge">⏱ ${r.totalTimeMin || "–"} Min.</span>
-              <span class="badge">${stepCount} Schritte</span>
+          <div class="recipe-card-header">
+            ${imgSrc ? `
+              <div class="recipe-thumb">
+                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </div>` : ""}
+            <div class="recipe-card-info">
+              <div class="badge-row">
+                <span class="badge ${r.device === "TM6" ? "tm6" : ""}">${escapeHtml(r.device || "TM6")}</span>
+                <span class="badge">${escapeHtml(r.category || "Rezept")}</span>
+                <span class="badge">⏱ ${r.totalTimeMin || "–"} Min.</span>
+              </div>
+              <h2>${escapeHtml(r.title)}</h2>
+              ${r.subtitle ? `<p>${escapeHtml(r.subtitle)}</p>` : ""}
             </div>
-          </div>
-          <div>
-            <h2>${escapeHtml(r.title)}</h2>
-            ${r.subtitle ? `<p>${escapeHtml(r.subtitle)}</p>` : ""}
           </div>
           ${n.kcal != null ? `
             <div class="macro-strip">
@@ -335,7 +339,13 @@
     if (!r) return;
     const n = r.nutrition;
 
+    const imgSrc = r.image || (!r.isCustom ? `./images/${r.id}.jpg` : "");
+
     els.detailContent.innerHTML = `
+      ${imgSrc ? `
+        <div class="detail-cover">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)}" onerror="this.parentElement.style.display='none'" />
+        </div>` : ""}
       <div class="detail-hero">
         <div class="badge-row">
           <span class="badge ${r.device === "TM6" ? "tm6" : ""}">${escapeHtml(r.device)}</span>

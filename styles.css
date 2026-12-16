@@ -291,6 +291,62 @@ button {
 }
 .recipe-card:active { transform: scale(0.985); }
 
+.recipe-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.recipe-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.recipe-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-cover {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 760px) {
+  .recipe-thumb {
+    width: 96px;
+    height: 96px;
+  }
+  .detail-cover {
+    height: 250px;
+  }
+}
+
 .recipe-card-top {
   display: flex;
   align-items: flex-start;
