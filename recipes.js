@@ -2261,8 +2261,8 @@ window.DEFAULT_RECIPES = [
       { name: "Olivenöl", amount: 10, unit: "g" },
       { name: "Zwiebeln, fein gewürfelt", amount: 100, unit: "g", note: "von Hand geschnitten" },
       { name: "Sojagranulat, trocken", amount: 70, unit: "g" },
-      { name: "Wasser", amount: 250, unit: "g", note: "bei Bedarf +50 g nachgießen" },
       { name: "Stückige Tomaten (Mutti)", amount: 400, unit: "g", note: "1 Dose" },
+      { name: "Wasser", amount: 250, unit: "g", note: "zum Ausspülen der Tomatendose (zusammen 650 g); bei Bedarf +50 g" },
       { name: "Passierte Tomaten", amount: 150, unit: "g" },
       { name: "Tomatenmark, 3-fach konzentriert", amount: 50, unit: "g" },
       { name: "Grüne Erbsen (TK)", amount: 175, unit: "g", note: "150–200 g" },
@@ -2357,19 +2357,19 @@ window.DEFAULT_RECIPES = [
       {
         type: "add",
         label: "Zugeben",
-        ingredient: "Wasser",
-        amount: 250,
+        ingredient: "Stückige Tomaten (Mutti)",
+        amount: 400,
         unit: "g",
-        note: "Startmenge; falls es später zu dick wird, +50 g nachgießen",
+        note: "1 Dose – Dose noch nicht wegwerfen, wird gleich mit dem Wasser ausgespült!",
         scale: true
       },
       {
         type: "add",
-        label: "Zugeben",
-        ingredient: "Stückige Tomaten (Mutti)",
-        amount: 400,
+        label: "Zugeben & Dose ausspülen",
+        ingredient: "Wasser",
+        amount: 250,
         unit: "g",
-        note: "1 Dose",
+        note: "Praxis-Tipp: Mit dem Wasser die Mutti-Dose ausspülen und zugeben (zusammen mit den Tomaten = 650 g). Falls es später zu dick wird, +50 g nachgießen.",
         scale: true
       },
       {
