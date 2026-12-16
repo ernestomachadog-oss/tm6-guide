@@ -3,6 +3,896 @@
 
 window.DEFAULT_RECIPES = [
   {
+    id: "hafer-gemuesecurry-tm6",
+    title: "Hafer Gemüsecurry",
+    subtitle: "Schnelles cremiges Thai-Curry auf Haferflocken-Basis mit Gemüse nach Wahl (von Janine)",
+    category: "Hauptgericht",
+    device: "TM6",
+    servings: 4,
+    servingsLabel: "4 Portionen",
+    totalTimeMin: 20,
+    tmTimeMin: 15,
+    difficulty: "Einfach",
+    tags: ["TM6", "Vegan", "Curry", "Haferflocken", "Kokosmilch", "Schnell"],
+    nutrition: {
+      scope: "1 Portion (1/4 Topf mit ca. 500 g Gemüse)",
+      kcal: 285,
+      protein: 6.9,
+      carbs: 23.0,
+      fat: 16.5,
+      fiber: 6.3
+    },
+    ingredients: [
+      { name: "Knoblauchzehen", amount: 3, unit: "Zehen", note: "3–4 Zehen" },
+      { name: "Zwiebel", amount: 100, unit: "g" },
+      { name: "Natives Olivenöl", amount: 20, unit: "g" },
+      { name: "Haferflocken", amount: 100, unit: "g" },
+      { name: "Kokosmilch", amount: 200, unit: "g" },
+      { name: "Wasser", amount: 650, unit: "g" },
+      { name: "Rote Thai-Currypaste", amount: 28, unit: "g", note: "25–30 g (ca. 1,5 EL)" },
+      { name: "Gewürzpaste", amount: 2.5, unit: "TL", note: "2–3 TL" },
+      { name: "Salz", amount: 0.5, unit: "TL" },
+      { name: "Pfeffer", amount: 0.5, unit: "TL" },
+      { name: "Gemüse nach Wahl", amount: 500, unit: "g", note: "z. B. Brokkoli, Paprika, Zucchini" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Knoblauchzehen",
+        amount: 3,
+        unit: "Zehen",
+        note: "3–4 Zehen"
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 4,
+        temp: null,
+        speed: "5",
+        reverse: false
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Zwiebel",
+        amount: 100,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 3,
+        temp: null,
+        speed: "5",
+        reverse: false
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Natives Olivenöl",
+        amount: 20,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Andünsten",
+        timeSec: 210,
+        temp: "120 °C",
+        speed: "1,5",
+        reverse: true,
+        note: "3 Min. 30 Sek. im Linkslauf dünsten."
+      },
+      {
+        type: "add",
+        label: "Curry-Basis zugeben",
+        ingredient: "Haferflocken, Kokosmilch, Wasser & Gewürze",
+        checklist: [
+          "100 g Haferflocken",
+          "200 g Kokosmilch",
+          "650 g Wasser",
+          "25–30 g (ca. 1,5 EL) rote Thai-Currypaste",
+          "2–3 TL Gewürzpaste",
+          "0,5 TL Salz & 0,5 TL Pfeffer"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Aufkochen",
+        timeSec: 300,
+        temp: "95 °C",
+        speed: "2",
+        reverse: true,
+        note: "5 Min. bei 95 °C im Linkslauf kochen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Gemüse nach Wahl (z. B. Brokkoli, Paprika, Zucchini)",
+        amount: 500,
+        unit: "g",
+        note: "Menge nach Geschmack in mundgerechten Stücken",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Fertig garen",
+        timeSec: 330,
+        temp: "95 °C",
+        speed: "2",
+        reverse: true,
+        note: "5 Min. 30 Sek. bei 95 °C im Linkslauf garen."
+      },
+      {
+        type: "serve",
+        label: "Fertig & Servieren",
+        instruction: "Hafer Gemüsecurry abschmecken und heiß servieren.",
+        note: "Tipp: Super schnell & leicht (ca. 285 kcal/Portion) – für extra Eiweiß einfach Räuchertofu, Kichererbsen oder Hähnchen ergänzen."
+      }
+    ]
+  },
+  {
+    id: "baerlauchsuppe-broccoli-frischkaese-tm6",
+    title: "Schnelle Bärlauchsuppe mit Broccoli und Frischkäse",
+    subtitle: "Leuchtend grüne Cremesuppe mit Bärlauch, Erbsen & gebratenen Krabben (von Janine)",
+    category: "Suppe",
+    device: "TM6",
+    servings: 4,
+    servingsLabel: "4 Portionen",
+    totalTimeMin: 30,
+    tmTimeMin: 26,
+    difficulty: "Einfach",
+    tags: ["TM6", "Suppe", "Bärlauch", "Brokkoli", "Krabben", "High-Protein"],
+    nutrition: {
+      scope: "1 Portion (1/4 inkl. Krabben & Schmand)",
+      kcal: 385,
+      protein: 26.8,
+      carbs: 30.5,
+      fat: 15.3,
+      fiber: 9.8
+    },
+    ingredients: [
+      { name: "Bärlauch", amount: 15, unit: "g" },
+      { name: "Broccoli, geputzt in Stücken", amount: 750, unit: "g" },
+      { name: "Kartoffeln, geschält in Stücken", amount: 250, unit: "g" },
+      { name: "Wasser (zum Garen)", amount: 200, unit: "ml" },
+      { name: "Natron oder Backpulver", amount: 1, unit: "Msp", note: "erhält die leuchtend grüne Farbe" },
+      { name: "Gemüsebrühe", amount: 350, unit: "ml" },
+      { name: "Milch", amount: 500, unit: "ml" },
+      { name: "Frischkäse (gern light)", amount: 120, unit: "g" },
+      { name: "Muskat", amount: 2, unit: "Msp" },
+      { name: "Zucker", amount: 1, unit: "TL" },
+      { name: "Salz & Pfeffer", amount: null, unit: "nach Geschmack" },
+      { name: "Erbsen", amount: 200, unit: "g" },
+      { name: "Tiefsee- oder Nordseekrabben + Butter/Öl", amount: 200, unit: "g", note: "separat anbraten" },
+      { name: "Schmand", amount: 100, unit: "g", note: "zum Servieren" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Bärlauchblätter",
+        amount: 15,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 1,
+        temp: null,
+        speed: "Turbo",
+        reverse: false,
+        note: "1 Sek. / Turbo zerkleinern."
+      },
+      {
+        type: "pour",
+        label: "Umfüllen",
+        instruction: "Zerkleinerten Bärlauch aus dem Mixtopf nehmen und beiseitestellen."
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Broccoli, Kartoffeln, Wasser & Natron",
+        checklist: [
+          "750 g Broccoli, geputzt in Stücken",
+          "250 g Kartoffeln, geschält in Stücken",
+          "200 ml Wasser",
+          "1 Msp Natron oder Backpulver (für leuchtendes Grün)"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Garen",
+        timeSec: 1200,
+        temp: "100 °C",
+        speed: "1",
+        reverse: false,
+        note: "20 Min. garen. In der Zwischenzeit die 200 g Krabben in etwas Öl oder Butter in einer Pfanne anbraten."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Gemüsebrühe & Frischkäse",
+        checklist: [
+          "350 ml Gemüsebrühe",
+          "120 g Frischkäse (gern light)"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Pürieren (aufsteigend)",
+        timeSec: 40,
+        temp: null,
+        speed: "4–8",
+        reverse: false,
+        note: "40 Sek. aufsteigend von Stufe 4 bis Stufe 8 fein pürieren."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Milch & zerkleinerter Bärlauch",
+        amount: 500,
+        unit: "ml",
+        note: "Milch + beiseitegestellten Bärlauch zugeben (bei Bedarf noch etwas Milch, falls die Suppe zu dick ist).",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Nochmals pürieren",
+        timeSec: 20,
+        temp: null,
+        speed: "8",
+        reverse: false,
+        note: "20 Sek. auf Stufe 8 cremig aufmixen."
+      },
+      {
+        type: "add",
+        label: "Zugeben & Würzen",
+        ingredient: "Erbsen & Gewürze",
+        checklist: [
+          "200 g Erbsen",
+          "2 Msp Muskat & 1 TL Zucker",
+          "Salz & Pfeffer nach Geschmack"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Final erhitzen",
+        timeSec: 300,
+        temp: "100 °C",
+        speed: "1",
+        reverse: true,
+        note: "5 Min. bei 100 °C fertig garen."
+      },
+      {
+        type: "serve",
+        label: "Fertig & Servieren",
+        instruction: "Mit Pfeffer, Salz und Muskat abschmecken und mit den gebratenen Krabben sowie einem Klecks Schmand servieren."
+      }
+    ]
+  },
+  {
+    id: "baerlauch-bulgur-salat-feta-tm6",
+    title: "Bärlauch-Bulgur-Salat mit Cherry-Tomaten und Feta",
+    subtitle: "Frischer mediterraner Bulgursalat mit Granatapfelkernen, Möhren & Bärlauch (von Janine)",
+    category: "Salat",
+    device: "TM6",
+    servings: 6,
+    servingsLabel: "6 Portionen",
+    totalTimeMin: 60,
+    tmTimeMin: 20,
+    difficulty: "Einfach",
+    tags: ["TM6", "Salat", "Bulgur", "Bärlauch", "Feta", "Granatapfel", "Vegetarisch"],
+    nutrition: {
+      scope: "1 Portion (1/6 Schüssel)",
+      kcal: 279,
+      protein: 11.7,
+      carbs: 31.0,
+      fat: 11.6,
+      fiber: 6.5
+    },
+    ingredients: [
+      { name: "Bärlauchblätter, frisch, grob gehackt", amount: 30, unit: "g" },
+      { name: "Möhren, in Stücken", amount: 150, unit: "g" },
+      { name: "Zwiebel, halbiert", amount: 90, unit: "g" },
+      { name: "Olivenöl", amount: 15, unit: "g" },
+      { name: "Curry", amount: 1.5, unit: "TL" },
+      { name: "Kreuzkümmel (Cumin), gemahlen", amount: 0.5, unit: "TL" },
+      { name: "Wasser", amount: 450, unit: "g" },
+      { name: "Gewürzpaste für Gemüsebrühe", amount: 1.5, unit: "geh. TL" },
+      { name: "Salz", amount: 1.25, unit: "TL" },
+      { name: "Bulgur", amount: 180, unit: "g" },
+      { name: "Zitronensaft, frisch gepresst", amount: 30, unit: "g" },
+      { name: "Cherry-Tomaten, halbiert", amount: 380, unit: "g", note: "Tipp: alternativ halbierte Erdbeeren" },
+      { name: "Feta, zerbröselt", amount: 230, unit: "g" },
+      { name: "Granatapfelkerne", amount: 150, unit: "g" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Bärlauch, Möhren & Zwiebel",
+        checklist: [
+          "30 g Bärlauchblätter, grob gehackt",
+          "150 g Möhren, in Stücken",
+          "90 g Zwiebel, halbiert"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 7,
+        temp: null,
+        speed: "5",
+        reverse: false
+      },
+      {
+        type: "spatula",
+        label: "Nach unten schieben",
+        instruction: "Mit dem Spatel nach unten schieben."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Olivenöl, Curry & Kreuzkümmel",
+        checklist: [
+          "15 g Olivenöl",
+          "1,5 TL Curry",
+          "0,5 TL Kreuzkümmel (Cumin)"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Andünsten",
+        timeSec: 210,
+        temp: "120 °C",
+        speed: "1",
+        reverse: false,
+        note: "3 Min. 30 Sek. bei 120 °C dünsten."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Wasser, Gewürzpaste, Salz, Bulgur & Zitronensaft",
+        checklist: [
+          "450 g Wasser",
+          "1,5 gehäufte TL Gewürzpaste",
+          "1,25 TL Salz",
+          "180 g Bulgur",
+          "30 g Zitronensaft, frisch gepresst"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Bulgur garen",
+        timeSec: 990,
+        temp: "100 °C",
+        speed: "🥄 Sanftrührstufe",
+        reverse: true,
+        note: "16 Min. 30 Sek. im Linkslauf auf Sanftrührstufe garen. In dieser Zeit 380 g Cherry-Tomaten halbieren."
+      },
+      {
+        type: "pour",
+        label: "Umfüllen & Quellen lassen",
+        instruction: "Die Bulgur-Mischung in eine große Schüssel umfüllen und ca. 20 Minuten abkühlen und quellen lassen."
+      },
+      {
+        type: "serve",
+        label: "Fertigstellen & Servieren",
+        instruction: "Schüssel auf den Mixtopfdeckel stellen, 380 g halbierte Cherry-Tomaten, 230 g zerbröselten Feta und 150 g Granatapfelkerne einwiegen, vermischen, abschmecken und servieren.",
+        note: "Tipp: Statt der Cherry-Tomaten kannst du auch halbierte Erdbeeren verwenden!"
+      }
+    ]
+  },
+  {
+    id: "spinat-suesskartoffel-salat-walnusspesto-tm6",
+    title: "Spinat-Süßkartoffel-Salat mit Walnuss-Pesto",
+    subtitle: "Lauwarmer Power-Salat mit Kichererbsen, Avocado, Feta & hausgemachtem Walnuss-Pesto (von Janine)",
+    category: "Salat",
+    device: "TM6",
+    servings: 2,
+    servingsLabel: "2 große Portionen (oder 3–4 Beilagen)",
+    totalTimeMin: 30,
+    tmTimeMin: 15,
+    difficulty: "Einfach",
+    tags: ["TM6", "Salat", "Süßkartoffel", "Spinat", "Kichererbsen", "Walnuss", "Pesto", "Avocado", "Feta"],
+    nutrition: {
+      scope: "1 große Portion (1/2 Rezept)",
+      kcal: 1184,
+      protein: 34.5,
+      carbs: 61.0,
+      fat: 91.5,
+      fiber: 20.5
+    },
+    ingredients: [
+      { name: "Parmesan, in Stücken", amount: 45, unit: "g" },
+      { name: "Walnusshälften", amount: 45, unit: "g" },
+      { name: "Getrocknete Tomaten in Öl, abgetropft", amount: 40, unit: "g", note: "ca. 6 Stück" },
+      { name: "Zitronensaft", amount: 40, unit: "g" },
+      { name: "Öl", amount: 75, unit: "g", note: "60 g fürs Pesto + 15 g für Süßkartoffel" },
+      { name: "Wasser", amount: 30, unit: "g" },
+      { name: "Salz", amount: 0.75, unit: "TL" },
+      { name: "Pfeffer", amount: 3, unit: "Prisen" },
+      { name: "Süßkartoffel, in Würfeln (1–2 cm)", amount: 230, unit: "g" },
+      { name: "Avocados, klein, reif", amount: 1.5, unit: "Stück" },
+      { name: "Feta", amount: 120, unit: "g" },
+      { name: "Cherry-Tomaten", amount: 120, unit: "g" },
+      { name: "Babyspinat", amount: 75, unit: "g" },
+      { name: "Kichererbsen (Dose), abgetropft", amount: 190, unit: "g" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "Pesto-Basis in den Mixtopf",
+        ingredient: "Parmesan, Walnüsse & getrocknete Tomaten",
+        checklist: [
+          "45 g Parmesan, in Stücken",
+          "45 g Walnusshälften",
+          "6 getrocknete Tomaten in Öl, abgetropft (ca. 40 g)"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 9,
+        temp: null,
+        speed: "8",
+        reverse: false
+      },
+      {
+        type: "spatula",
+        label: "Nach unten schieben",
+        instruction: "Mit dem Spatel nach unten schieben."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Zitronensaft, Öl, Wasser, Salz & Pfeffer",
+        checklist: [
+          "40 g Zitronensaft",
+          "60 g Öl",
+          "30 g Wasser",
+          "3/4 TL Salz & 3 Prisen Pfeffer"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Pesto mixen",
+        timeSec: 15,
+        temp: null,
+        speed: "8",
+        reverse: false
+      },
+      {
+        type: "pour",
+        label: "Umfüllen & Spülen",
+        instruction: "Walnuss-Pesto umfüllen und den Mixtopf kurz spülen."
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Süßkartoffelwürfel & 15 g Öl",
+        checklist: [
+          "230 g Süßkartoffel, in Würfeln (1–2 cm)",
+          "15 g Öl"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Süßkartoffel dünsten",
+        timeSec: 870,
+        temp: "120 °C",
+        speed: "🥄 Sanftrührstufe",
+        reverse: true,
+        note: "14 Min. 30 Sek. im Linkslauf dünsten. Währenddessen 1,5 Avocados & 120 g Feta würfeln (1,5 cm), 120 g Cherry-Tomaten halbieren und mit 75 g Babyspinat & 190 g Kichererbsen in eine Salatschüssel geben."
+      },
+      {
+        type: "serve",
+        label: "Vermischen & Servieren",
+        instruction: "Warme Süßkartoffeln und das Walnuss-Pesto in die Salatschüssel geben, alles vermischen, abschmecken und servieren.",
+        note: "Kalorien-Hinweis: Sehr energiereich (1/2 = ca. 1.184 kcal). Für 700–800 kcal einfach auf 3 Portionen aufteilen oder im Pesto 30 g statt 60 g Öl + etwas mehr Wasser nutzen!"
+      }
+    ]
+  },
+  {
+    id: "osternester-hefeteig-tm6",
+    title: "Osternester",
+    subtitle: "Fluffige Quark-Hefeteig-Nester mit Zitronenabrieb (von Janine)",
+    category: "Backen",
+    device: "TM6",
+    servings: 20,
+    servingsLabel: "20 Stück",
+    totalTimeMin: 70,
+    tmTimeMin: 6,
+    difficulty: "Einfach",
+    tags: ["TM6", "Backen", "Hefeteig", "Quark", "Ostern", "Gebäck"],
+    nutrition: {
+      scope: "1 Osternest (1/20)",
+      kcal: 180,
+      protein: 4.4,
+      carbs: 24.8,
+      fat: 6.5,
+      fiber: 1.0
+    },
+    ingredients: [
+      { name: "Milch", amount: 125, unit: "g" },
+      { name: "Frische Hefe", amount: 1, unit: "Würfel" },
+      { name: "Zucker", amount: 125, unit: "g" },
+      { name: "Vanillezucker, selbst gemacht", amount: 1, unit: "TL" },
+      { name: "Mehl (+ etwas zum Bearbeiten)", amount: 500, unit: "g" },
+      { name: "Salz", amount: 1, unit: "Prise" },
+      { name: "Zitronenabrieb", amount: 1, unit: "TL" },
+      { name: "Eier", amount: 2, unit: "Stück" },
+      { name: "Butter, in Stücken", amount: 125, unit: "g" },
+      { name: "Magerquark", amount: 125, unit: "g" },
+      { name: "Eigelb + etwas Milch (zum Bestreichen)", amount: 1, unit: "Stück" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Milch, zerbröselte Hefe & Vanillezucker",
+        checklist: [
+          "125 g Milch",
+          "1 Würfel frische Hefe, zerbröselt",
+          "1 TL Vanillezucker"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Erwärmen & Auflösen",
+        timeSec: 60,
+        temp: "50 °C",
+        speed: "1",
+        reverse: false,
+        note: "1 Min. bei 50 °C erwärmen, bis sich die Hefe auflöst."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Butter, in Stücken",
+        amount: 125,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Butter schmelzen",
+        timeSec: 240,
+        temp: "50 °C",
+        speed: "1",
+        reverse: false,
+        note: "4 Min. bei 50 °C schmelzen. Danach 10 Minuten gehen lassen."
+      },
+      {
+        type: "add",
+        label: "Teigzutaten zugeben",
+        ingredient: "Mehl, Salz, Zitronenabrieb, Zucker, Quark & Eier",
+        checklist: [
+          "500 g Mehl",
+          "1 Prise Salz & 1 TL Zitronenabrieb",
+          "125 g Zucker",
+          "125 g Magerquark",
+          "2 Eier"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Teig kneten (🌾 Teigstufe)",
+        timeSec: 60,
+        temp: null,
+        speed: "🌾 Teig",
+        reverse: false,
+        note: "1 Min. auf der Teigknetstufe verkneten."
+      },
+      {
+        type: "lid",
+        label: "Gehzeit (30 Min.)",
+        instruction: "Den Teig 30 Minuten an einem warmen Ort gehen lassen. Backofen auf 200 °C vorheizen und 2 Backbleche mit Backpapier belegen."
+      },
+      {
+        type: "pour",
+        label: "Nester formen",
+        instruction: "Teig in ca. 20 Portionen à 50 g teilen, zu Strängen rollen und auf den Blechen zu Nestern legen. In die Mitte jeweils eine halbe mit Butter gefettete Eierschale setzen. Mit Eigelb-Milch-Mischung bestreichen und nochmals kurz gehen lassen."
+      },
+      {
+        type: "serve",
+        label: "Backen (180 °C · ca. 15 Min.)",
+        instruction: "Die Bleche nacheinander bei 180 °C ca. 15 Minuten goldbraun backen."
+      }
+    ]
+  },
+  {
+    id: "lavendel-zitronen-vanille-muffins-tm6",
+    title: "Lavendel-Zitronen-Vanille Muffins",
+    subtitle: "Aromatische Zitronen-Muffins mit Lavendelblüten, Mohn & Limoncello-Sirup (von Janine)",
+    category: "Backen",
+    device: "TM6",
+    servings: 16,
+    servingsLabel: "16 Muffins",
+    totalTimeMin: 60,
+    tmTimeMin: 5,
+    difficulty: "Mittel",
+    tags: ["TM6", "Backen", "Muffins", "Lavendel", "Zitrone", "Limoncello", "Süß"],
+    nutrition: {
+      scope: "1 Muffin (1/16 inkl. Sirup & Guss)",
+      kcal: 300,
+      protein: 3.8,
+      carbs: 40.3,
+      fat: 11.8,
+      fiber: 0.7
+    },
+    ingredients: [
+      { name: "Butter", amount: 200, unit: "g" },
+      { name: "Eier", amount: 3, unit: "Stück" },
+      { name: "Zucker (Teig)", amount: 220, unit: "g" },
+      { name: "Vanillezucker", amount: 1, unit: "Päckchen" },
+      { name: "Bio-Zitrone (Abrieb & Saft)", amount: 1, unit: "Stück" },
+      { name: "Limoncello-Likör (Teig)", amount: 50, unit: "ml" },
+      { name: "Mehl", amount: 300, unit: "g" },
+      { name: "Backpulver", amount: 3, unit: "TL" },
+      { name: "Mohn", amount: 1, unit: "TL" },
+      { name: "Lavendelblüten (essbar)", amount: 3, unit: "TL" },
+      { name: "Buttermilch", amount: 150, unit: "g" },
+      { name: "Joghurt", amount: 80, unit: "g" },
+      { name: "Vanilleextrakt", amount: 2, unit: "TL" },
+      { name: "Sirup: 50 g Zucker + 50 ml Limoncello + 50 ml Wasser", amount: 1, unit: "Portion" },
+      { name: "Guss: 125 g Puderzucker + 3 EL Zitronensaft", amount: 1, unit: "Portion" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Butter",
+        amount: 200,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Butter erwärmen",
+        timeSec: 120,
+        temp: "65 °C",
+        speed: "1",
+        reverse: false,
+        note: "Erwärmen bei 65 °C, bis die Butter schön weich ist."
+      },
+      {
+        type: "lid",
+        label: "Rühraufsatz einsetzen",
+        instruction: "Rühraufsatz (Schmetterling) einsetzen."
+      },
+      {
+        type: "cook",
+        label: "Butter schaumig rühren",
+        timeSec: 60,
+        temp: null,
+        speed: "4",
+        reverse: false,
+        note: "1 Min. / Stufe 4 schaumig rühren."
+      },
+      {
+        type: "cook",
+        label: "Eier einarbeiten (🌾 Teigstufe)",
+        timeSec: 120,
+        temp: null,
+        speed: "🌾 Teig",
+        reverse: false,
+        note: "2 Min. laufen lassen und dabei 3 Eier nach und nach hinzugeben."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Zucker, Vanillezucker, Zitronenabrieb & Limoncello",
+        checklist: [
+          "220 g Zucker",
+          "1 Päckchen Vanillezucker",
+          "Abrieb von 1 Bio-Zitrone",
+          "50 ml Limoncello-Likör"
+        ]
+      },
+      {
+        type: "add",
+        label: "Trockene Zutaten zugeben",
+        ingredient: "Mehl, Backpulver, Mohn & Lavendelblüten",
+        checklist: [
+          "300 g Mehl",
+          "3 TL Backpulver",
+          "1 TL Mohn",
+          "3 TL Lavendelblüten"
+        ]
+      },
+      {
+        type: "add",
+        label: "Flüssige Zutaten zugeben & unterrühren",
+        ingredient: "Buttermilch, Joghurt & Vanilleextrakt",
+        checklist: [
+          "150 g Buttermilch",
+          "80 g Joghurt",
+          "1–2 TL Vanilleextrakt"
+        ],
+        note: "Kurz zu einem glatten Muffinteig verrühren und in 16 Muffinförmchen füllen."
+      },
+      {
+        type: "serve",
+        label: "Backen & Sirup / Guss",
+        instruction: "Im vorgeheizten Backofen bei 180 °C Umluft ca. 20 Minuten backen.",
+        note: "Sirup aus 50 g Zucker, 50 ml Limoncello & 50 ml Wasser kurz aufkochen und die warmen Muffins tränken. Nach dem Abkühlen mit Guss aus 125 g Puderzucker & 3 EL Zitronensaft glasieren und mit Lavendelblüten dekorieren."
+      }
+    ]
+  },
+  {
+    id: "gewuerz-birnenkompott-schokomousse-tm6",
+    title: "Gewürz-Birnenkompott mit Schokomousse und Sahne",
+    subtitle: "Festliches Schichtdessert im Glas mit Zartbitter-Mousse, Gewürzbirnen & Amarettini (von Janine)",
+    category: "Dessert",
+    device: "TM6",
+    servings: 8,
+    servingsLabel: "8 Gläser",
+    totalTimeMin: 160,
+    tmTimeMin: 35,
+    difficulty: "Mittel",
+    tags: ["TM6", "Dessert", "Schokomousse", "Birnen", "Weihnachten", "Gäste", "Süß"],
+    nutrition: {
+      scope: "1 Glas (1/8 Rezept)",
+      kcal: 681,
+      protein: 9.1,
+      carbs: 41.9,
+      fat: 45.3,
+      fiber: 6.0
+    },
+    ingredients: [
+      { name: "Zartbitter-Schokolade (70 % Kakao), in Stücken", amount: 250, unit: "g" },
+      { name: "Eier", amount: 5, unit: "Stück" },
+      { name: "Birnengeist (Mousse)", amount: 65, unit: "g" },
+      { name: "Butter, in Stücken", amount: 65, unit: "g" },
+      { name: "Sahne (Mousse)", amount: 320, unit: "g" },
+      { name: "Weißwein, trocken (alt. Wasser/Birnensaft)", amount: 250, unit: "g" },
+      { name: "Birnengeist (Kompott)", amount: 40, unit: "g" },
+      { name: "Zucker", amount: 65, unit: "g" },
+      { name: "Safran", amount: 1, unit: "Prise" },
+      { name: "Zimtstange", amount: 1.5, unit: "Stück" },
+      { name: "Sternanis", amount: 2.5, unit: "Stück" },
+      { name: "Kardamomkapseln", amount: 2.5, unit: "Stück" },
+      { name: "Birnen, geschält in Stücken (2 cm)", amount: 750, unit: "g" },
+      { name: "Amarettini", amount: 50, unit: "g" },
+      { name: "Sahne (Topping)", amount: 250, unit: "g" },
+      { name: "Vanillezucker, selbst gemacht", amount: 25, unit: "g" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Zartbitter-Schokolade (70 %)",
+        amount: 250,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Schokolade zerkleinern",
+        timeSec: 10,
+        temp: null,
+        speed: "10",
+        reverse: false
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Eier & Birnengeist",
+        checklist: [
+          "5 Eier",
+          "65 g Birnengeist"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Warm aufschlagen",
+        timeSec: 270,
+        temp: "75 °C",
+        speed: "4",
+        reverse: false,
+        note: "4 Min. 30 Sek. bei 75 °C / Stufe 4 vermischen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Butter, in Stücken",
+        amount: 65,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Untermischen",
+        timeSec: 15,
+        temp: null,
+        speed: "3",
+        reverse: false,
+        note: "15 Sek. / Stufe 3 untermischen."
+      },
+      {
+        type: "pour",
+        label: "Abkühlen & Spülen",
+        instruction: "Schokoladenmischung umfüllen und im Kühlschrank abkühlen lassen. Mixtopf gründlich spülen und abkühlen lassen."
+      },
+      {
+        type: "lid",
+        label: "Sahne schlagen (Mousse)",
+        instruction: "Rühraufsatz einsetzen, 320 g Sahne in den kalten Mixtopf geben und ohne Zeiteinstellung auf Stufe 3 bis zur gewünschten Festigkeit steif schlagen. Rühraufsatz entfernen."
+      },
+      {
+        type: "pour",
+        label: "Mousse kaltstellen",
+        instruction: "Sahne unter die kalte Schokoladenmischung heben, in 8 Gläser füllen und ca. 2 Stunden in den Kühlschrank stellen. Mixtopf spülen."
+      },
+      {
+        type: "add",
+        label: "Gewürzsud ansetzen",
+        ingredient: "Weißwein, Birnengeist, Zucker & Gewürze",
+        checklist: [
+          "250 g Weißwein (alt. Wasser oder Birnensaft)",
+          "40 g Birnengeist",
+          "65 g Zucker",
+          "1 Prise Safran, 1,5 Zimtstangen",
+          "2,5 Sternanis & 2,5 Kardamomkapseln"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Sud einkochen",
+        timeSec: 930,
+        temp: "Varoma",
+        speed: "1",
+        reverse: true,
+        note: "15 Min. 30 Sek. / Varoma / Linkslauf / Stufe 1 einkochen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Birnen, geschält in Stücken (2 cm)",
+        amount: 750,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Birnenkompott kochen",
+        timeSec: 630,
+        temp: "Varoma",
+        speed: "🥄 Sanftrührstufe",
+        reverse: true,
+        note: "10 Min. 30 Sek. / Varoma / Linkslauf / Sanftrührstufe kochen. Danach umfüllen, Gewürze entfernen, abkühlen lassen & Mixtopf spülen."
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Amarettini",
+        amount: 50,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Amarettini zerkleinern",
+        timeSec: 4,
+        temp: null,
+        speed: "4",
+        reverse: false,
+        note: "4 Sek. / Stufe 4 zerkleinern und umfüllen."
+      },
+      {
+        type: "serve",
+        label: "Topping schlagen & Servieren",
+        instruction: "Rühraufsatz einsetzen, 250 g Sahne & 25 g Vanillezucker ohne Zeiteinstellung auf Stufe 3 steif schlagen. Abgekühltes Kompott und Schlagsahne auf die Schokomousse verteilen, mit Amarettini bestreuen und servieren.",
+        note: "Tipp: Statt Weißwein kannst du auch Wasser oder Birnensaft verwenden."
+      }
+    ]
+  },
+  {
     id: "cremiges-gemuesecurry-suesskartoffeln-tm6",
     title: "Cremiges Gemüsecurry mit Süßkartoffeln",
     subtitle: "Kokos-Gemüsecurry mit Räuchertofu, Spargel, Brokkoli & Dinkelreis (von Janine)",
