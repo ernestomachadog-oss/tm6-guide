@@ -3,6 +3,236 @@
 
 window.DEFAULT_RECIPES = [
   {
+    id: "soja-suesskartoffel-chili-tm6",
+    title: "Soja Süßkartoffel Chili",
+    subtitle: "Würzig-cremiges veganes High-Protein Chili mit Erdnussmus, Currypaste & viel Gemüse (von Janine)",
+    category: "Hauptgericht",
+    device: "TM6",
+    servings: 4,
+    servingsLabel: "4 Portionen",
+    totalTimeMin: 40,
+    tmTimeMin: 28,
+    difficulty: "Einfach",
+    tags: ["TM6", "Vegan", "High-Protein", "High-Fiber", "Meal-Prep", "Sojagranulat", "Süßkartoffel", "Chili"],
+    nutrition: {
+      scope: "1 Portion (1/4 Topf)",
+      kcal: 334,
+      protein: 22.5,
+      carbs: 40.8,
+      fat: 5.6,
+      fiber: 14.7,
+      totalPot: {
+        kcal: 1335,
+        protein: 90.1,
+        carbs: 163.0,
+        fat: 22.3,
+        fiber: 58.7
+      }
+    },
+    ingredients: [
+      { name: "Zwiebeln, gehackt", amount: 100, unit: "g" },
+      { name: "Olivenöl", amount: 5, unit: "g" },
+      { name: "Karotten, in Scheiben", amount: 200, unit: "g" },
+      { name: "Süßkartoffel, in Stücken", amount: 225, unit: "g", note: "200–250 g" },
+      { name: "Sojagranulat", amount: 100, unit: "g" },
+      { name: "Passierte Tomaten", amount: 120, unit: "g" },
+      { name: "Stückige Tomaten", amount: 400, unit: "g", note: "1 Dose" },
+      { name: "Wasser", amount: 300, unit: "g" },
+      { name: "Tomatenmark", amount: 70, unit: "g" },
+      { name: "Rote oder gelbe Currypaste", amount: 25, unit: "g" },
+      { name: "Gemüsebrühe", amount: 3, unit: "gehäufte TL" },
+      { name: "Erdnussmus", amount: 20, unit: "g" },
+      { name: "Pfeffer", amount: 0.5, unit: "TL" },
+      { name: "Sojasauce", amount: 15, unit: "g" },
+      { name: "Zitronensaft", amount: 25, unit: "g" },
+      { name: "Kurkuma", amount: 1, unit: "TL" },
+      { name: "Geräuchertes Paprikapulver", amount: 1, unit: "gehäufter TL" },
+      { name: "Zucchini, in Stücken", amount: 225, unit: "g", note: "200–250 g" },
+      { name: "Paprika, in Stücken", amount: 165, unit: "g", note: "150–180 g" },
+      { name: "Kidney Bohnen, abgetropft", amount: 125, unit: "g", note: "Halbe Dose" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Zwiebeln, gehackt",
+        amount: 100,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Olivenöl",
+        amount: 5,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Karotten, in Scheiben",
+        amount: 200,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Süßkartoffel, in Stücken",
+        amount: 225,
+        unit: "g",
+        note: "ca. 200–250 g in mundgerechten Stücken",
+        scale: true
+      },
+      {
+        type: "lid",
+        label: "Vorbereiten",
+        instruction: "Messbecher in den Mixtopfdeckel einsetzen."
+      },
+      {
+        type: "cook",
+        label: "Andünsten",
+        timeSec: 210,
+        temp: "120 °C",
+        speed: "2",
+        reverse: true,
+        note: "3 Min. 30 Sek. bei 120 °C im Linkslauf andünsten."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Sojagranulat",
+        amount: 100,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Passierte Tomaten",
+        amount: 120,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Stückige Tomaten",
+        amount: 400,
+        unit: "g",
+        note: "1 Dose",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Wasser",
+        amount: 300,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Tomatenmark",
+        amount: 70,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Rote oder gelbe Currypaste",
+        amount: 25,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Erdnussmus",
+        amount: 20,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Würzen",
+        ingredient: "Flüssige & trockene Gewürze",
+        checklist: [
+          "3 gehäufte TL Gemüsebrühe",
+          "1/2 TL Pfeffer",
+          "15 g Sojasauce",
+          "25 g Zitronensaft",
+          "1 TL Kurkuma",
+          "1 gehäufter TL geräuchertes Paprikapulver"
+        ]
+      },
+      {
+        type: "basket",
+        label: "Spritzschutz",
+        instruction: "Gareinsatz als Spritzschutz auf den Mixtopfdeckel stellen."
+      },
+      {
+        type: "cook",
+        label: "Chili kochen",
+        timeSec: 1020,
+        temp: "98 °C",
+        speed: "2",
+        reverse: true,
+        note: "17 Min. bei 98 °C im Linkslauf köcheln lassen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Zucchini, in Stücken",
+        amount: 225,
+        unit: "g",
+        note: "ca. 200–250 g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Paprika, in Stücken",
+        amount: 165,
+        unit: "g",
+        note: "ca. 150–180 g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Kidney Bohnen, abgetropft",
+        amount: 125,
+        unit: "g",
+        note: "Halbe Dose",
+        scale: true
+      },
+      {
+        type: "basket",
+        label: "Spritzschutz",
+        instruction: "Gareinsatz wieder als Spritzschutz aufsetzen."
+      },
+      {
+        type: "cook",
+        label: "Fertig garen",
+        timeSec: 420,
+        temp: "100 °C",
+        speed: "1,5",
+        reverse: true,
+        note: "7 Min. bei 100 °C im Linkslauf fertig garen."
+      },
+      {
+        type: "serve",
+        label: "Fertig & Servieren",
+        instruction: "Soja Süßkartoffel Chili abschmecken und heiß servieren!",
+        note: "1 Portion (1/4 Topf): ca. 334 kcal · 22,5 g Eiweiß · 14,7 g Ballaststoffe. Perfekt mit einem Klecks Skyr/Joghurt oder Reis/Brot als vollwertiges Mittagessen."
+      }
+    ]
+  },
+  {
     id: "thunfisch-soja-sosse-tm6",
     title: "Proteinreiche Thunfisch-Soja-Soße",
     subtitle: "Herzhafte High-Protein Nudelsoße mit Kichererbsennudeln & Parmesan",

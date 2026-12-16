@@ -1,5 +1,5 @@
 // TM6 Kitchen Guide Service Worker (Network-First für frische Rezepte + Offline-Fallback)
-const CACHE_NAME = "tm6-kitchen-guide-v1";
+const CACHE_NAME = "tm6-kitchen-guide-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,10 @@ const ASSETS = [
   "./app.js",
   "./recipes.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
