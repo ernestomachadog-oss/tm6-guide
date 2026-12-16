@@ -3,6 +3,482 @@
 
 window.DEFAULT_RECIPES = [
   {
+    id: "cremiges-gemuesecurry-suesskartoffeln-tm6",
+    title: "Cremiges Gemüsecurry mit Süßkartoffeln",
+    subtitle: "Kokos-Gemüsecurry mit Räuchertofu, Spargel, Brokkoli & Dinkelreis (von Janine)",
+    category: "Hauptgericht",
+    device: "TM6",
+    servings: 4,
+    servingsLabel: "4 Portionen",
+    totalTimeMin: 55,
+    tmTimeMin: 52,
+    difficulty: "Einfach",
+    tags: ["TM6", "Vegan", "Curry", "Süßkartoffel", "Räuchertofu", "Dinkelreis", "Kokosmilch", "Meal-Prep"],
+    nutrition: {
+      scope: "1 Portion (1/4 Topf inkl. Dinkelreis)",
+      kcal: 699,
+      protein: 25.6,
+      carbs: 75.1,
+      fat: 30.3,
+      fiber: 15.0
+    },
+    ingredients: [
+      { name: "Wasser (für den Dinkelreis)", amount: 1200, unit: "g" },
+      { name: "Dinkelreis", amount: 200, unit: "g" },
+      { name: "Salz (für den Reis)", amount: 1, unit: "TL" },
+      { name: "Zwiebeln", amount: 140, unit: "g" },
+      { name: "Olivenöl", amount: 20, unit: "g" },
+      { name: "Stückige Tomaten", amount: 400, unit: "g", note: "1 Dose" },
+      { name: "Kokosmilch", amount: 400, unit: "ml", note: "1 Dose" },
+      { name: "Wasser (für das Curry)", amount: 150, unit: "g" },
+      { name: "Sojasoße", amount: 15, unit: "g" },
+      { name: "Zitronensaft", amount: 10, unit: "g" },
+      { name: "Kurkuma", amount: 2, unit: "TL", note: "1,5–2 TL" },
+      { name: "Salz", amount: 0.5, unit: "TL" },
+      { name: "Pfeffer", amount: 0.5, unit: "TL" },
+      { name: "Gewürzpaste (Gemüsebrühe)", amount: 2.5, unit: "gehäufte TL", note: "2–3 gehäufte TL" },
+      { name: "Cayennepfeffer", amount: 0.5, unit: "TL" },
+      { name: "Süßkartoffeln, in Stücken", amount: 400, unit: "g" },
+      { name: "Spargel, in Stücken", amount: 225, unit: "g", note: "200–250 g" },
+      { name: "Räuchertofu, gewürfelt", amount: 200, unit: "g" },
+      { name: "Paprika, in Stücken", amount: 210, unit: "g", note: "200–220 g" },
+      { name: "Brokkoliröschen", amount: 200, unit: "g" },
+      { name: "TK-Erbsen, aufgetaut", amount: 165, unit: "g", note: "150–180 g" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "Reis vorbereiten",
+        ingredient: "Wasser in den Mixtopf geben",
+        amount: 1200,
+        unit: "g",
+        note: "Danach Gareinsatz einhängen.",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "In den Gareinsatz einwiegen",
+        ingredient: "Dinkelreis + 1 TL Salz",
+        amount: 200,
+        unit: "g",
+        note: "Mit Hilfe des Spatels im Gareinsatz gut vermischen.",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Dinkelreis garen (TM Friend / TM6)",
+        timeSec: 1680,
+        temp: "100 °C",
+        speed: "1",
+        reverse: false,
+        note: "28 Min. im TM Friend parallel garen (oder vorab im TM6 garen, dann Gareinsatz entnehmen & Mixtopf leeren)."
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Zwiebeln",
+        amount: 140,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 5,
+        temp: null,
+        speed: "5",
+        reverse: false,
+        note: "Zwiebeln zerkleinern."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Olivenöl",
+        amount: 20,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Andünsten",
+        timeSec: 180,
+        temp: "120 °C",
+        speed: "1",
+        reverse: true,
+        note: "3 Min. im Linkslauf andünsten."
+      },
+      {
+        type: "add",
+        label: "Curry-Basis zugeben",
+        ingredient: "Tomaten, Kokosmilch, Wasser & Süßkartoffeln",
+        checklist: [
+          "1 Dose stückige Tomaten (400 g)",
+          "1 Dose Kokosmilch (400 ml)",
+          "150 g Wasser",
+          "400 g Süßkartoffeln, in Stücken"
+        ]
+      },
+      {
+        type: "add",
+        label: "Würzen",
+        ingredient: "Flüssige & trockene Gewürze",
+        checklist: [
+          "15 g Sojasoße",
+          "10 g Zitronensaft",
+          "1,5–2 TL Kurkuma",
+          "0,5 TL Pfeffer & 0,5 TL Salz",
+          "2–3 gehäufte TL Gewürzpaste",
+          "0,5 TL Cayennepfeffer"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Süßkartoffeln ankochen",
+        timeSec: 360,
+        temp: "105 °C",
+        speed: "1",
+        reverse: true,
+        note: "6 Min. bei 105 °C im Linkslauf kochen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Spargel, in Stücken",
+        amount: 225,
+        unit: "g",
+        note: "200–250 g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Räuchertofu, gewürfelt",
+        amount: 200,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Weiter garen",
+        timeSec: 480,
+        temp: "105 °C",
+        speed: "1",
+        reverse: true,
+        note: "8 Min. bei 105 °C im Linkslauf garen."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Paprika, in Stücken",
+        amount: 210,
+        unit: "g",
+        note: "200–220 g",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Brokkoliröschen",
+        amount: 200,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Gemüse fertig garen",
+        timeSec: 390,
+        temp: "95 °C",
+        speed: "2",
+        reverse: true,
+        note: "6 Min. 30 Sek. bei 95 °C im Linkslauf garen."
+      },
+      {
+        type: "add",
+        label: "Unterheben",
+        ingredient: "Aufgetaute TK-Erbsen",
+        amount: 165,
+        unit: "g",
+        note: "150–180 g zugeben und mit dem Spatel unterheben.",
+        scale: true
+      },
+      {
+        type: "serve",
+        label: "Fertig & Servieren",
+        instruction: "Cremiges Gemüsecurry mit dem gegarten Dinkelreis anrichten.",
+        note: "Pro Portion (inkl. Dinkelreis): ca. 699 kcal · 25,6 g Eiweiß · 15,0 g Ballaststoffe. Tipp: Mit Kokosmilch light sparst du ca. 115 kcal pro Portion."
+      }
+    ]
+  },
+  {
+    id: "rotes-thai-style-gemuese-curry-tm6",
+    title: "Rotes Thai-Style Gemüse-Curry mit Blumenkohl & Brokkoli",
+    subtitle: "Aromatisches Varoma-Curry mit Kokosmilch, Süßkartoffel, Limette & Sambal Oelek (von Janine)",
+    category: "Hauptgericht",
+    device: "TM6",
+    servings: 4,
+    servingsLabel: "4 Portionen",
+    totalTimeMin: 40,
+    tmTimeMin: 30,
+    difficulty: "Einfach",
+    tags: ["TM6", "Varoma", "Vegan", "Curry", "Thai", "Blumenkohl", "Brokkoli", "Süßkartoffel"],
+    nutrition: {
+      scope: "1 Portion (1/4 ohne Beilage)",
+      kcal: 406,
+      protein: 9.5,
+      carbs: 35.0,
+      fat: 24.1,
+      fiber: 9.5
+    },
+    ingredients: [
+      { name: "Blumenkohl, in Röschen", amount: 350, unit: "g", note: "für den Varoma (unten)" },
+      { name: "Brokkoli, in Röschen", amount: 300, unit: "g", note: "für den Varoma (oben)" },
+      { name: "Zwiebeln, halbiert", amount: 2, unit: "Stück" },
+      { name: "Große Süßkartoffel, in Stücken", amount: 350, unit: "g", note: "ca. 300–400 g" },
+      { name: "Kokosmilch", amount: 400, unit: "ml", note: "1 Dose" },
+      { name: "Stückige Tomaten", amount: 400, unit: "g", note: "1 Dose" },
+      { name: "Limette (Saft)", amount: 1, unit: "Stück" },
+      { name: "Sambal Oelek", amount: 1, unit: "TL–EL", note: "je nach gewünschter Schärfe" },
+      { name: "Tomatenmark", amount: 30, unit: "g" },
+      { name: "Öl", amount: 20, unit: "g" },
+      { name: "Gemüsebrühpaste", amount: 2, unit: "TL" },
+      { name: "Salz", amount: 1, unit: "TL" },
+      { name: "Pfeffer", amount: 0.5, unit: "TL" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Zwiebeln, halbiert",
+        amount: 2,
+        unit: "Stück"
+      },
+      {
+        type: "cook",
+        label: "Zerkleinern",
+        timeSec: 5,
+        temp: null,
+        speed: "5",
+        reverse: false,
+        note: "Zwiebeln zerkleinern."
+      },
+      {
+        type: "spatula",
+        label: "Nach unten schieben",
+        instruction: "Mit dem Spatel nach unten schieben."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Öl",
+        amount: 20,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Andünsten",
+        timeSec: 180,
+        temp: "120 °C",
+        speed: "1",
+        reverse: true,
+        note: "3 Min. bei 120 °C im Linkslauf andünsten."
+      },
+      {
+        type: "add",
+        label: "Zugeben",
+        ingredient: "Tomatenmark & Sambal Oelek",
+        checklist: [
+          "ca. 30 g Tomatenmark",
+          "ca. 1 TL – 1 EL Sambal Oelek (je nach Schärfe)"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Anrösten",
+        timeSec: 120,
+        temp: "120 °C",
+        speed: "1",
+        reverse: true,
+        note: "2 Min. bei 120 °C im Linkslauf anrösten."
+      },
+      {
+        type: "add",
+        label: "Curry-Zutaten zugeben",
+        ingredient: "Süßkartoffel, Kokosmilch, Tomaten & Gewürze",
+        checklist: [
+          "1 große Süßkartoffel (ca. 300–400 g), in Stücken",
+          "1 Dose Kokosmilch (400 ml)",
+          "1 Dose stückige Tomaten (400 g)",
+          "Saft von 1 Limette",
+          "2 TL Gemüsebrühpaste",
+          "1 TL Salz & 1/2 TL Pfeffer"
+        ]
+      },
+      {
+        type: "basket",
+        label: "Varoma aufsetzen",
+        instruction: "Den gefüllten Varoma (Blumenkohl unten, Brokkoli oben) auf den Mixtopfdeckel setzen."
+      },
+      {
+        type: "cook",
+        label: "Curry & Varoma garen",
+        timeSec: 1500,
+        temp: "Varoma",
+        speed: "1",
+        reverse: true,
+        note: "25 Min. auf Varoma im Linkslauf garen."
+      },
+      {
+        type: "serve",
+        label: "Fertig & Servieren",
+        instruction: "Varoma-Gemüse (Blumenkohl & Brokkoli) mit dem heißen Thai-Curry anrichten.",
+        note: "Pro Portion (ohne Beilage): ca. 406 kcal · 9,5 g Eiweiß. Tipp für mehr Eiweiß: mit Kichererbsennudeln, Tofu oder Hähnchen kombinieren!"
+      }
+    ]
+  },
+  {
+    id: "dinkelvollkornbrot-hafer-tm6",
+    title: "Dinkelvollkornbrot mit Hafer",
+    subtitle: "Saftiges Vollkornbrot mit frisch gemahlenem Dinkel & Roggen, Kichererbsenmehl & Quellstück (von Janine)",
+    category: "Backen",
+    device: "TM6",
+    servings: 20,
+    servingsLabel: "20 Scheiben (1 Kastenbrot)",
+    totalTimeMin: 185,
+    tmTimeMin: 7,
+    difficulty: "Mittel",
+    tags: ["TM6", "Backen", "Brot", "Vollkorn", "Dinkel", "Roggen", "Hafer", "Kichererbsenmehl", "High-Fiber"],
+    nutrition: {
+      scope: "1 Scheibe (1/20 Brot, ca. 62 g)",
+      kcal: 142,
+      protein: 5.5,
+      carbs: 19.9,
+      fat: 3.8,
+      fiber: 3.9
+    },
+    ingredients: [
+      { name: "Dinkelkörner", amount: 250, unit: "g", note: "175 g + 75 g zum Mahlen" },
+      { name: "Roggenkörner", amount: 100, unit: "g" },
+      { name: "Kernige Haferflocken", amount: 175, unit: "g", note: "für das Quellstück" },
+      { name: "Kichererbsenmehl", amount: 100, unit: "g" },
+      { name: "Sonnenblumenkerne", amount: 75, unit: "g", note: "für das Quellstück" },
+      { name: "Wasser (heiß, fürs Quellstück)", amount: 300, unit: "g" },
+      { name: "Warmes Wasser (für die Hefe)", amount: 50, unit: "g" },
+      { name: "Frische Hefe", amount: 20, unit: "g", note: "1/2 Würfel" },
+      { name: "Zuckerrübensirup", amount: 1, unit: "EL" },
+      { name: "Salz", amount: 2, unit: "TL" },
+      { name: "Wasser (lauwarm, Hauptteig)", amount: 250, unit: "g" },
+      { name: "Sesam", amount: 25, unit: "g", note: "zum Bestreuen" }
+    ],
+    steps: [
+      {
+        type: "add",
+        label: "Vorbereiten",
+        ingredient: "Kernige Haferflocken abwiegen",
+        amount: 175,
+        unit: "g",
+        note: "Für das Quellstück beiseitestellen.",
+        scale: true
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Dinkelkörner (1. Portion)",
+        amount: 175,
+        unit: "g",
+        scale: true
+      },
+      {
+        type: "cook",
+        label: "Dinkel mahlen",
+        timeSec: 15,
+        temp: null,
+        speed: "10",
+        reverse: false,
+        note: "15 Sek. auf Stufe 10 zu feinem Vollkornmehl mahlen."
+      },
+      {
+        type: "pour",
+        label: "Umfüllen",
+        instruction: "Das gemahlene Dinkelmehl in eine Schüssel umfüllen."
+      },
+      {
+        type: "add",
+        label: "In den Mixtopf geben",
+        ingredient: "Roggenkörner & restliche Dinkelkörner",
+        checklist: [
+          "100 g Roggenkörner",
+          "75 g Dinkelkörner"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Mahlen",
+        timeSec: 15,
+        temp: null,
+        speed: "10",
+        reverse: false,
+        note: "15 Sek. auf Stufe 10 zu Mehl mahlen."
+      },
+      {
+        type: "pour",
+        label: "Umfüllen & Mischen",
+        instruction: "100 g Kichererbsenmehl abwiegen und zusammen mit dem gemahlenen Roggen-/Dinkelmehl zum umgefüllten Mehl geben."
+      },
+      {
+        type: "add",
+        label: "Quellstück ansetzen",
+        ingredient: "Haferflocken, Kerne & heißes Wasser",
+        checklist: [
+          "175 g kernige Haferflocken in den Mixtopf geben",
+          "75 g Sonnenblumenkerne zugeben",
+          "Mit 300 g heißem Wasser übergießen & gut umrühren"
+        ],
+        note: "Abgedeckt ca. 15 Minuten quellen lassen."
+      },
+      {
+        type: "lid",
+        label: "Hefemischung (während es quillt)",
+        instruction: "1/2 Würfel frische Hefe (ca. 20 g) zerbröseln und mit 1 EL Zuckerrübensirup, 2 TL Salz und 50 g warmem Wasser in einer Tasse mit der Gabel verrühren."
+      },
+      {
+        type: "add",
+        label: "Hauptteig zusammensetzen",
+        ingredient: "Mehl, Hefemischung & warmes Wasser zum Quellstück geben",
+        checklist: [
+          "Frisch gemahlenes Dinkel-/Roggenmehl + Kichererbsenmehl",
+          "Hefemischung aus der Tasse",
+          "250 g warmes Wasser"
+        ]
+      },
+      {
+        type: "cook",
+        label: "Teig kneten (🌾 Teigstufe)",
+        timeSec: 360,
+        temp: null,
+        speed: "🌾 Teig",
+        reverse: false,
+        note: "6 Min. auf der Teigknetstufe zu einem weichen Teig verkneten."
+      },
+      {
+        type: "lid",
+        label: "1. Gehzeit (60 Min.)",
+        instruction: "Den Teig für 1 Stunde im geschlossenen Mixtopf gehen lassen."
+      },
+      {
+        type: "pour",
+        label: "Formen & 2. Gehzeit (30 Min.)",
+        instruction: "Kastenform (ca. 30 cm) mit Backpapier auslegen (oder fetten/bemehlen). Teig einfüllen, glattstreichen, rautenförmig einschneiden, mit 25 g Sesam bestreuen und abgedeckt 30 Min. gehen lassen."
+      },
+      {
+        type: "serve",
+        label: "Backen (Ofen: 230 °C → 200 °C)",
+        instruction: "Im vorgeheizten Ofen (230 °C Ober-/Unterhitze, Tasse mit heißem Wasser auf dem Ofenboden) 15 Min. anbacken, dann auf 200 °C reduzieren und weitere 45 Min. fertig backen.",
+        note: "Kurz in der Form ruhen lassen, dann auf einem Kuchengitter vollständig auskühlen lassen. Pro Scheibe (1/20): ca. 142 kcal · 5,5 g Eiweiß · 3,9 g Ballaststoffe."
+      }
+    ]
+  },
+  {
     id: "soja-suesskartoffel-chili-tm6",
     title: "Soja Süßkartoffel Chili",
     subtitle: "Würzig-cremiges veganes High-Protein Chili mit Erdnussmus, Currypaste & viel Gemüse (von Janine)",
