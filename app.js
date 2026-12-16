@@ -69,6 +69,7 @@
 
     btnThemeHome: document.getElementById("btn-theme-home"),
     btnThemeCook: document.getElementById("btn-theme-cook"),
+    btnRefreshRecipes: document.getElementById("btn-refresh-recipes"),
     toast: document.getElementById("toast")
   };
 
@@ -90,6 +91,40 @@
     const custom = loadCustomRecipes().map(r => ({ ...r, isCustom: true }));
     const defaults = (window.DEFAULT_RECIPES || []).map(r => ({ ...r, isCustom: false }));
     state.recipes = [...custom, ...defaults];
+  }
+
+  async function refreshFromServer() {
+    const btn = els.btnRefreshRecipes;
+    if (!btn || btn.classList.contains("spinning")) return;
+    btn.classList.add("spinning");
+
+    const prevCount = state.recipes.length;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) reg.update().catch(() => {});
+      }
+
+      const res = await fetch(`./recipes.js?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const code = await res.text();
+      // Execute updated recipes.js cleanly so window.DEFAULT_RECIPES is refreshed
+      new Function(code)();
+
+      refreshRecipes();
+      renderHome();
+
+      const diff = state.recipes.length - prevCount;
+      if (diff > 0) {
+        showToast(`✨ ${diff} neue(s) Rezept(e) geladen! (${state.recipes.length} gesamt)`);
+      } else {
+        showToast(`✅ Rezepte aktualisiert (${state.recipes.length} Rezepte)`);
+      }
+    } catch {
+      showToast("📡 Offline – lokale Rezepte werden angezeigt");
+    } finally {
+      setTimeout(() => btn.classList.remove("spinning"), 400);
+    }
   }
 
   function formatNumberDE(num) {
@@ -892,6 +927,9 @@
 
   els.btnThemeHome.addEventListener("click", toggleTheme);
   els.btnThemeCook.addEventListener("click", toggleTheme);
+  if (els.btnRefreshRecipes) {
+    els.btnRefreshRecipes.addEventListener("click", refreshFromServer);
+  }
 
   els.btnDetailDelete.addEventListener("click", () => {
     if (!state.activeRecipe || !state.activeRecipe.isCustom) return;

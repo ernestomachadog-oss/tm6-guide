@@ -136,6 +136,13 @@ button {
   color: var(--emerald);
 }
 .icon-btn.danger { color: var(--danger); }
+.icon-btn.spinning svg {
+  animation: spinRefresh 0.7s linear infinite;
+}
+@keyframes spinRefresh {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 
 .pill-btn {
   height: 42px;
