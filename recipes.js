@@ -2242,17 +2242,17 @@ window.DEFAULT_RECIPES = [
     tags: ["TM6", "High-Protein", "High-Fiber", "Meal-Prep", "Thunfisch", "Sojagranulat"],
     nutrition: {
       scope: "1/3 Soße + 145 g gek. Kichererbsennudeln + 20 g Parmesan",
-      kcal: 746,
+      kcal: 750,
       protein: 56.9,
-      carbs: 71.3,
+      carbs: 72.5,
       fat: 20.1,
       fiber: 24.9,
       sauceTotal: {
-        kcal: 1127,
-        protein: 99.0,
-        carbs: 92.2,
+        kcal: 1141,
+        protein: 99.1,
+        carbs: 95.6,
         fat: 29.3,
-        fiber: 45.6
+        fiber: 45.7
       }
     },
     ingredients: [
@@ -2273,6 +2273,8 @@ window.DEFAULT_RECIPES = [
       { name: "Basilikum, getrocknet", amount: 3, unit: "TL" },
       { name: "Majoran, getrocknet", amount: 2, unit: "TL" },
       { name: "Oregano, getrocknet", amount: 1, unit: "kl. TL" },
+      { name: "Zucker", amount: 0.5, unit: "TL", note: "ca. 2 g" },
+      { name: "Zitronensaft", amount: 20, unit: "ml" },
       { name: "Lorbeerblatt", amount: 1, unit: "Stück" },
       { name: "Thunfisch in Öl, abgetropft", amount: 140, unit: "g", note: "1 Dose Abtropfgewicht" }
     ],
@@ -2407,6 +2409,8 @@ window.DEFAULT_RECIPES = [
           "3 TL Basilikum (getrocknet)",
           "2 TL Majoran (getrocknet)",
           "1 kl. TL Oregano (getrocknet)",
+          "0,5 TL Zucker",
+          "20 ml Zitronensaft",
           "1 Lorbeerblatt"
         ]
       },
@@ -2451,7 +2455,7 @@ window.DEFAULT_RECIPES = [
         type: "serve",
         label: "Fertig & Servieren",
         instruction: "Lorbeerblatt entfernen und mit Kichererbsennudeln & Parmesan servieren.",
-        note: "Mittagessen-Richtwert (ca. 746 kcal | 56,9 g Eiweiß): 1/3 Soße (ca. 500 g) + 145 g gekochte Kichererbsennudeln + 20 g Parmesan. Tipp: Frische Petersilie oder kleiner Beilagensalat dazu!"
+        note: "Mittagessen-Richtwert (ca. 750 kcal | 56,9 g Eiweiß): 1/3 Soße (ca. 500 g) + 145 g gekochte Kichererbsennudeln + 20 g Parmesan. Tipp: Frische Petersilie oder kleiner Beilagensalat dazu!"
       }
     ]
   },
