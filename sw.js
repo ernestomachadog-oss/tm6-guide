@@ -1,5 +1,5 @@
 // TM6 Kitchen Guide Service Worker (Network-First für frische Rezepte + Offline-Fallback)
-const CACHE_NAME = "tm6-kitchen-guide-v6";
+const CACHE_NAME = "tm6-kitchen-guide-v7";
 const ASSETS = [
   "./",
   "./index.html",
