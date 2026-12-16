@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TM6 Kitchen Guide</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== VIEW 1: REZEPT-BIBLIOTHEK ==================== -->
+    <section id="view-home" class="view active" aria-label="Rezept-Bibliothek">
+      <header class="home-header">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <div>
+              <h1>TM6 Kitchen Guide</h1>
+              <p class="subtitle">Deine Guided-Cooking Rezeptwelt</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="btn-theme-home" class="icon-btn" title="Hell / Dunkel umschalten" aria-label="Theme umschalten">
+              <span class="theme-icon">☀️</span>
+            </button>
+            <button id="btn-open-editor" class="pill-btn primary" title="Neues Rezept hinzufügen">
+              + Rezept
+            </button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="search-input" type="search" placeholder="Nach Rezept oder Zutat suchen (z. B. Thunfisch, Karotten)..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="filter-chips" class="chip-row" role="tablist" aria-label="Filter">
+          <button class="chip active" data-filter="all">Alle</button>
+          <button class="chip" data-filter="TM6">TM6</button>
+          <button class="chip" data-filter="Hauptgericht">Hauptgerichte</button>
+          <button class="chip" data-filter="Frühstück">Frühstück</button>
+        </div>
+      </header>
+
+      <main id="recipe-list" class="recipe-grid"></main>
+    </section>
+
+    <!-- ==================== VIEW 2: REZEPT-ÜBERSICHT ==================== -->
+    <section id="view-detail" class="view" aria-label="Rezept-Details">
+      <header class="topbar">
+        <button id="btn-detail-back" class="icon-btn" aria-label="Zurück zur Übersicht">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="topbar-title" id="detail-topbar-title">Rezept</span>
+        <button id="btn-detail-delete" class="icon-btn danger hidden" title="Eigenes Rezept löschen" aria-label="Rezept löschen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </header>
+
+      <main class="detail-scroll" id="detail-content"></main>
+
+      <footer class="sticky-cta">
+        <button id="btn-start-cooking" class="cta-btn">
+          <span>Kochvorgang starten</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 3: GUIDED COOKING (TM6 MODE) ==================== -->
+    <section id="view-cook" class="view cook-view" aria-label="Guided Cooking Modus">
+      <!-- Top TM6-inspired Modern Navigation -->
+      <header class="cook-header">
+        <div class="cook-nav-row">
+          <div class="cook-nav-left">
+            <button id="btn-cook-home" class="icon-btn" title="Zurück zum Rezept" aria-label="Zurück zum Rezept">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <div class="cook-title-wrap">
+              <span id="cook-step-counter" class="step-badge">1 / 22</span>
+              <span id="cook-recipe-name" class="cook-recipe-name">Rezeptname</span>
+            </div>
+          </div>
+
+          <div class="cook-nav-right">
+            <button id="btn-wakelock" class="icon-btn" title="Display dauerhaft anlassen" aria-label="Display anlassen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button id="btn-drawer-ingredients" class="icon-btn" title="Zutatenliste" aria-label="Zutatenliste">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+            <button id="btn-drawer-steps" class="icon-btn" title="Alle Schritte" aria-label="Alle Schritte">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button id="btn-theme-cook" class="icon-btn" title="Hell / Dunkel umschalten" aria-label="Theme umschalten">
+              <span class="theme-icon">☀️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="cook-progress-bar" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <!-- Main Step Stage (Swipeable) -->
+      <main id="cook-stage" class="cook-stage" tabindex="0">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+
+      <!-- Bottom Big Thumb Controls -->
+      <footer class="cook-footer">
+        <button id="btn-prev-step" class="nav-btn secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Zurück</span>
+        </button>
+        <button id="btn-next-step" class="nav-btn primary">
+          <span id="next-btn-label">WEITER</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ==================== SLIDE-UP DRAWER (Zutaten / Schritte) ==================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="drawer-sheet" role="dialog" aria-modal="true">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <h2 id="drawer-title">Übersicht</h2>
+        <button id="btn-close-drawer" class="icon-btn" aria-label="Schließen">✕</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEUES REZEPT / JSON IMPORT ==================== -->
+  <div id="editor-backdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="drawer-sheet tall" role="dialog" aria-modal="true">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <h2>Neues TM6-Rezept anlegen</h2>
+        <button id="btn-close-editor" class="icon-btn" aria-label="Schließen">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="editor-tabs">
+          <button class="chip active" data-editor-tab="form">Schnell-Editor</button>
+          <button class="chip" data-editor-tab="json">JSON Import / Export</button>
+        </div>
+
+        <form id="recipe-form" class="editor-form">
+          <label class="field">
+            <span>Rezeptname *</span>
+            <input type="text" id="f-title" required placeholder="z. B. Cremige Brokkoli-Suppe" />
+          </label>
+          <label class="field">
+            <span>Kurzbeschreibung</span>
+            <input type="text" id="f-subtitle" placeholder="z. B. Schnell & proteinreich aus dem TM6" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Kategorie</span>
+              <select id="f-category">
+                <option value="Hauptgericht">Hauptgericht</option>
+                <option value="Frühstück">Frühstück</option>
+                <option value="Suppe">Suppe</option>
+                <option value="Beilage">Beilage</option>
+                <option value="Snack">Snack</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Gerät</span>
+              <select id="f-device">
+                <option value="TM6">TM6</option>
+                <option value="Ohne TM6">Ohne TM6</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>Gesamtzeit (Min.)</span>
+              <input type="number" id="f-time" value="25" min="1" />
+            </label>
+            <label class="field">
+              <span>kcal pro Portion</span>
+              <input type="number" id="f-kcal" placeholder="z. B. 650" min="0" />
+            </label>
+            <label class="field">
+              <span>Eiweiß (g)</span>
+              <input type="number" id="f-protein" placeholder="z. B. 45" min="0" step="0.1" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Schritte (1 Schritt pro Zeile)</span>
+            <textarea id="f-steps" rows="7" placeholder="Format-Beispiele:
++ 200 g Karotten, in Stücken
+TM: 5s | - | 5 (Zerkleinern)
+SPATEL: Alles nach unten schieben
++ 10 g Olivenöl
+TM: 3m30s | 110°C | L 1,5 (Andünsten)
+DECKEL: Gareinsatz als Spritzschutz aufsetzen
+SERVIEREN: Heiß servieren"></textarea>
+            <small class="field-hint">Syntax: <code>+ Menge Zutat</code> · <code>TM: Zeit | Temp | [L] Stufe (Notiz)</code> · <code>SPATEL: ...</code> · <code>DECKEL: ...</code> · <code>SERVIEREN: ...</code></small>
+          </label>
+          <button type="submit" class="cta-btn">Rezept speichern</button>
+        </form>
+
+        <div id="json-panel" class="json-panel hidden">
+          <p class="field-hint">Du kannst hier komplette Rezepte als JSON einfügen (z. B. direkt von mir generiert) oder deine gespeicherten Rezepte sichern.</p>
+          <textarea id="json-textarea" rows="10" placeholder='{"title": "...", "steps": [...]}'></textarea>
+          <div class="field-row">
+            <button id="btn-json-import" class="cta-btn" type="button">JSON importieren</button>
+            <button id="btn-json-export" class="nav-btn secondary" type="button">Alle exportieren</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./recipes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
